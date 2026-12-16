@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Script} from 'node:vm'
-const html = readFileSync('index.html', 'utf8')
+const html = readFileSync('timer.html', 'utf8')
 const scripts = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g), m => m[1])
 test('La interfaz contiene scripts válidos', () => {
   assert.ok(scripts.length > 0)
@@ -17,3 +17,4 @@ test('La cuenta atrás redondea hacia arriba y el tiempo extra hacia abajo', () 
   assert.equal(fmt(0, false), '00:00')
   assert.match(html, /id="digits"/)
 })
+
