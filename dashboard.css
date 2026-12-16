@@ -82,6 +82,8 @@ footer { padding:22px 0; text-align:center }
 dialog { width:min(420px,94%); box-shadow:0 20px 70px #17362b42; color:inherit }
 dialog::backdrop { background:#092b25a6; backdrop-filter:blur(3px) }
 #fields { margin:22px 0; display:grid; gap:15px; overflow-wrap:anywhere }
+#preview { background:#e2f5ed; color:#10574a; border-radius:9px; padding:12px; font-weight:600; font-size:14px }
+#preview.danger { background:#fff0e7; color:#90382a }
 label { display:grid; gap:6px; font-size:14px; font-weight:600 }
 label input,label select,textarea { width:100%; font-weight:400; resize:vertical }
 input[type=color] { padding:3px }

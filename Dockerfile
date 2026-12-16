@@ -4,7 +4,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 
-COPY build.mjs index.html LICENSE dashboard.js dashboard.css store.js timer.html ./
+COPY build.mjs index.html LICENSE dashboard.js dashboard.css budget.js store.js timer.html ./
 COPY api/ ./api/
 COPY server/ ./server/
 RUN npm run build

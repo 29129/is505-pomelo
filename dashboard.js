@@ -1,4 +1,5 @@
 import { loadWorkspace, saveWorkspace } from './store.js'
+import { previewBudget } from './budget.js'
 
 const el = id => document.getElementById(id)
 const escapeHTML = text => String(text).replace(/[&<>"']/g, char => ({
@@ -134,12 +135,26 @@ function editSession(item) {
     '<label>Proyecto<select name="projectId" required>'+options(item?.projectId || el('filter').value)+'</select></label>'+
     '<label>Fecha<input type="date" name="date" max="'+dateKey(today)+'" required value="'+escapeHTML(item?.date || dateKey(today))+'"></label>'+
     '<label>Duración en minutos<input name="minutes" type="number" min="1" max="1440" required value="'+Number(item?.minutes || 25)+'"></label>'+
+    '<output id="preview" aria-live="polite"></output>'+
     '<label>Nota<textarea name="note" maxlength="240" rows="3" placeholder="¿Qué hiciste en esta sesión?">'+escapeHTML(item?.note || '')+'</textarea></label>',
     (next, values) => {
       const record = {projectId:values.get('projectId'),date:values.get('date'),minutes:Number(values.get('minutes')),note:values.get('note').trim()}
       if (item) Object.assign(next.sessions.find(s => s.id===item.id),record)
       else next.sessions.unshift({id:crypto.randomUUID(),...record})
     })
+  const { projectId, minutes } = el('form').elements
+  const preview = el('preview')
+  function updatePreview() {
+    preview.hidden = !minutes.validity.valid
+    if (preview.hidden) return
+    const { percent, remaining } = previewBudget(project(projectId.value), data.sessions, minutes.valueAsNumber, item?.id)
+    const balance = remaining < 0 ? 'Exceso de '+duration(-remaining) : 'Disponible '+duration(remaining)
+    preview.classList.toggle('danger', remaining < 0)
+    preview.textContent = 'Al guardar: '+percent+' % usado · '+balance
+  }
+  projectId.addEventListener('change', updatePreview)
+  minutes.addEventListener('input', updatePreview)
+  updatePreview()
 }
 
 function removeItem(type, id) {
